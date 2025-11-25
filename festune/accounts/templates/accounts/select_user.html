@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Select User Type</title>
+    <link rel="stylesheet" href="{% static 'css/select_user.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Select User Type</h1>
+        <div class="role-cards">
+            <div class="card student" data-url="{% url 'student_login' %}">
+                <h2>Student</h2>
+                <p>Access your dashboard and events</p>
+            </div>
+            <div class="card admin" data-url="{% url 'admin_login' %}">
+                <h2>Admin</h2>
+                <p>Manage events, users, and system settings</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/select_user.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Login</title>
+    <link rel="stylesheet" href="{% static 'css/student_login.css' %}">
+</head>
+<body>
+    <div class="login-page">
+    <div class="left-panel">
+        <video autoplay muted loop class="bg-video">
+            <source src="{% static 'images/login.mp4' %}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    <div class="right-panel">
+        <div class="login-form">
+            <h1>Welcome, Student</h1>
+            <p>Login or Register to access your events</p>
+            <form method="POST" action="{% url 'student_login' %}">
+                {% csrf_token %}
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="text" name="roll_no" placeholder="College Roll No" required maxlength="8">
+                <input type="text" name="year" placeholder="Year" required maxlength="4">
+                <button type="submit">Login / Register</button>
+            </form>
+            <p class="messages">{% for message in messages %} {{ message }} {% endfor %}</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

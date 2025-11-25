@@ -1,0 +1,136 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+}
+
+.login-page {
+    display: flex;
+    height: 100vh;
+}
+
+/* LEFT PANEL */
+.left-panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 40px; /* optional padding around video */
+}
+
+
+.bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;  /* fills only left-panel */
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.welcome-text {
+    position: relative; /* on top of video */
+    z-index: 2;
+    color: rgba(255,255,255,0.9);
+    font-size: 2rem;
+    font-weight: 500;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.left-panel::after {
+    content: '';
+    position: absolute;
+    top:0; left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.2);
+    z-index:0;
+    border-radius: 20px;
+}
+
+
+/* RIGHT PANEL (Login Form) */
+.right-panel {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f9f9f9;
+    padding: 50px;
+}
+
+.login-form {
+    width: 100%;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+.login-form h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: #4F46E5;
+}
+
+.login-form p {
+    font-size: 1rem;
+    color: #6B7280;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.login-form input {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: all 0.2s ease-in-out;
+}
+
+.login-form input:focus {
+    border-color: #4F46E5;
+    box-shadow: 0 0 10px rgba(79,70,229,0.2);
+    outline: none;
+}
+
+.login-form button {
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #4F46E5;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.login-form button:hover {
+    background: #3730a3;
+    transform: translateY(-2px);
+}
+
+.login-form .messages {
+    margin-top: 15px;
+    color: green;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .login-page {
+        flex-direction: column;
+    }
+    .left-panel, .right-panel {
+        flex: unset;
+        height: 50vh;
+        width: 100%;
+    }
+}

@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+
+    <style>
+        /* make pointer cursor for clickable card */
+        .event-card.clickable {
+            cursor: pointer;
+            position: relative;
+        }
+
+        /* subtle glow on hover */
+        .event-card.clickable:hover {
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25) !important;
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Admin Dashboard</h1>
+
+    <a href="{% url 'create_event' %}" class="create-btn">+ Create New Event</a>
+    <a href="{% url 'import_students' %}" class="create-btn" style="background:#007bff; margin-left:10px;">↑ Import Students</a>
+    <a href="{% url 'students_list' %}" class="create-btn" style="background:#6c757d; margin-left:10px;">📋 View Students</a>
+
+    <h2>Existing Events</h2>
+
+    <div class="events">
+        {% for event in events %}
+            <div class="event-card clickable" data-url="{% url 'admin_event_detail' event.id %}">
+                <h3>{{ event.name }} ({{ event.event_type }})</h3>
+                <p>Event Date: {{ event.event_date|date:"D, d M Y H:i" }}</p>
+
+                <div class="event-buttons">
+                    <a href="{% url 'event_registrants' event.id %}">View Registrants</a>
+                    <a href="{% url 'edit_event' event.id %}">Edit</a> <!-- NEW -->
+                    <a href="{% url 'delete_event' event.id %}" onclick="return confirm('Are you sure?');">Delete</a>
+                </div>
+
+            </div>
+        {% empty %}
+            <p style="color:#fff; text-align:center;">No events created yet.</p>
+        {% endfor %}
+    </div>
+
+    <script>
+        // Make whole card clickable unless clicking an internal button
+        document.querySelectorAll(".event-card.clickable").forEach(card => {
+            card.addEventListener("click", function(e) {
+                if (e.target.tagName.toLowerCase() !== "a") {
+                    window.location.href = this.dataset.url;
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

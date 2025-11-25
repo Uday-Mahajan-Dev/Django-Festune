@@ -1,0 +1,141 @@
+{% load static %}
+{% load custom_filters %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/student_dashboard.css' %}">
+    <script src="{% static 'js/student_dashboard.js' %}" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Welcome, {{ student.name }}</h1>
+        <a href="{% url 'student_logout' %}" class="logout-btn">Logout</a>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab-btn active" data-tab="upcoming">Upcoming Events</button>
+        <button class="tab-btn" data-tab="past">Past Events</button>
+        <button class="tab-btn" data-tab="profile">Profile</button>
+    </nav>
+
+    <main>
+        <!-- Upcoming Events -->
+        <section id="upcoming" class="tab-content active">
+            {% if upcoming_events %}
+                <div class="cards-container">
+                    {% for event in upcoming_events %}
+                    <div class="event-card">
+                        <h3>{{ event.name }}</h3>
+                        <p>Type: {{ event.event_type }}</p>
+                        <p>Date: {{ event.event_date|date:"d M, Y H:i" }}</p>
+                        {% if event.participation_limit_type == 'Limited' %}
+                            <p>Participation Cap: {{ event.participation_limit }}</p>
+                        {% endif %}
+                        {% if event.audience_limit_type == 'Limited' %}
+                            <p>Audience Cap: {{ event.audience_limit }}</p>
+                        {% endif %}
+
+                        <div class="card-actions">
+                            <a href="{% url 'event_detail' event.id %}" class="create-btn">View Details</a>
+
+                            {% if registered_events|get_item:event.id == None %}
+                                <!-- Show buttons only if role is allowed -->
+                                {% if 'Participant' in event.allowed_roles %}
+                                <form action="{% url 'register_event' event.id 'Participant' %}" method="post" style="display:inline;">
+                                    {% csrf_token %}
+                                    <button type="submit">Accept as Participant</button>
+                                </form>
+                                {% endif %}
+
+                                {% if 'Audience' in event.allowed_roles %}
+                                <form action="{% url 'register_event' event.id 'Audience' %}" method="post" style="display:inline;">
+                                    {% csrf_token %}
+                                    <button type="submit">Accept as Audience</button>
+                                </form>
+                                {% endif %}
+                            {% else %}
+                                <!-- Decline button -->
+                                <form action="{% url 'decline_event_registration' event.id %}" method="post" style="display:inline;">
+                                    {% csrf_token %}
+                                    <button class="btn decline" type="submit">Decline</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No upcoming events.</p>
+            {% endif %}
+        </section>
+
+        <!-- Past Events -->
+        <section id="past" class="tab-content">
+            {% if past_events %}
+                <div class="cards-container">
+                    {% for event in past_events %}
+                    <div class="event-card past">
+                        <h3>{{ event.name }}</h3>
+                        <p>Type: {{ event.event_type }}</p>
+                        <p>Date: {{ event.event_date|date:"d M, Y H:i" }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No past events.</p>
+            {% endif %}
+        </section>
+
+        <!-- Profile -->
+        <section id="profile" class="tab-content">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div>
+                        <h2>{{ student.name }}</h2>
+                        <p>Roll No: {{ student.roll_no }}</p>
+                        <p>Year: {{ student.year }}</p>
+                    </div>
+                </div>
+
+                <div class="profile-info">
+                    <h3>Contact Info</h3>
+                    <p><strong>Email:</strong> {{ student.email }}</p>
+                </div>
+
+                <hr>
+
+                <div class="tickets-section">
+                    <h3>Your Tickets</h3>
+                    {% if tickets %}
+                        <table class="tickets-table">
+                            <thead>
+                                <tr>
+                                    <th>Event</th>
+                                    <th>Role</th>
+                                    <th>Ticket ID</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for ticket in tickets %}
+                                <tr>
+                                    <td>{{ ticket.event.name }}</td>
+                                    <td>{{ ticket.role }}</td>
+                                    <td>{{ ticket.ticket_id }}</td>
+                                    <td>{{ ticket.event.event_date|date:"d M, Y H:i" }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p>No tickets yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

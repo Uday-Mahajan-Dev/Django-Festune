@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Import Students</title>
+    <link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+</head>
+<body>
+    <div class="import-box" style="width:480px;margin:100px auto;background:#222;padding:24px;border-radius:8px;color:#fff;text-align:center;">
+        <h2>Import Student CSV</h2>
+        <p style="color:#ddd;">CSV headers: <code>roll_no,email,name,year</code></p>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="csv_file" accept=".csv" required>
+            <div style="margin-top:16px;">
+                <button type="submit" style="padding:10px 16px;border-radius:6px;background:#28a745;border:none;color:white;cursor:pointer;">Upload</button>
+                <a href="{% url 'admin_dashboard' %}" style="margin-left:12px;color:#fff;text-decoration:underline;">Back</a>
+            </div>
+        </form>
+
+        <p style="color:yellow; margin-top:20px;">
+            {% for message in messages %}
+                {{ message }}<br>
+            {% endfor %}
+        </p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registrants</title>
+    <link rel="stylesheet" href="{% static 'css/event_registrants.css' %}">
+</head>
+<body>
+    <div class="container">
+    <a href="{% url 'admin_dashboard' %}" class="back-btn">← Back to Dashboard</a>
+    <h1>Event Registrants</h1>
+
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                {% if message.tags != 'success' %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <div class="registrants">
+        {% for registrant in registrants %}
+            <div class="registrant-card">
+                <h3>{{ registrant.student.name }}</h3>
+                <p>Email: {{ registrant.student.email }}</p>
+                <p>Roll No: {{ registrant.student.roll_no }}</p>
+                <p>Role: {{ registrant.role }}</p>
+                <p>Registered At: {{ registrant.registered_at }}</p>
+                <p>Ticket ID: {{ registrant.ticket_id }}</p>
+            </div>
+        {% empty %}
+            <p>No registrants yet for this event.</p>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>

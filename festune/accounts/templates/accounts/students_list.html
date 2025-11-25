@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Students</title>
+    <link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+</head>
+<body>
+    <a href="{% url 'admin_dashboard' %}" class="back-btn">← Back to Dashboard</a>
+    <div style="width:95%;max-width:1100px;margin:20px auto;">
+        <h1>Students ({{ total }})</h1>
+
+        <form method="get" class="search-bar" class="top-bar">
+            <input type="text" name="q" placeholder="Search by roll, name or email" value="{{ q }}">
+            <button type="submit">Search</button>
+            <a href="{% url 'import_students' %}" class="create-btn" style="background:#007bff; margin-left:10px; margin-top: -2.5px;">Import Students</a>
+
+        </form>
+
+        <table style="width:100%;border-collapse:collapse;">
+            <thead>
+                <tr>
+                    <th style="text-align:left;padding:8px;border-bottom:1px solid #ddd;">Roll No</th>
+                    <th style="text-align:left;padding:8px;border-bottom:1px solid #ddd;">Name</th>
+                    <th style="text-align:left;padding:8px;border-bottom:1px solid #ddd;">Email</th>
+                    <th style="text-align:left;padding:8px;border-bottom:1px solid #ddd;">Year</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td style="padding:8px;border-bottom:1px solid #eee;">{{ s.roll_no }}</td>
+                    <td style="padding:8px;border-bottom:1px solid #eee;">{{ s.name }}</td>
+                    <td style="padding:8px;border-bottom:1px solid #eee;">{{ s.email }}</td>
+                    <td style="padding:8px;border-bottom:1px solid #eee;">{{ s.year }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4" style="padding:12px;">No students found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div style="margin-top:12px;">
+            {% if total_pages > 1 %}
+                {% if page > 1 %}
+                    <a href="?q={{ q }}&page={{ page|add:'-1' }}">Previous</a>
+                {% endif %}
+                <span style="margin:0 8px;">Page {{ page }} / {{ total_pages }}</span>
+                {% if page < total_pages %}
+                    <a href="?q={{ q }}&page={{ page|add:'1' }}">Next</a>
+                {% endif %}
+            {% endif %}
+        </div>
+
+        <div style="margin-top:18px;">
+            <a href="{% url 'admin_dashboard' %}">Back to dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

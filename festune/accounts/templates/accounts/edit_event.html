@@ -1,0 +1,131 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Event</title>
+    <link rel="stylesheet" href="{% static 'css/edit_event.css' %}">
+</head>
+<body>
+    <div class="card">
+        <a href="{% url 'admin_dashboard' %}" class="back-btn">← Back to Dashboard</a>
+        <h1>Edit Event</h1>
+
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    {% if message.tags != 'success' %}
+                        <li class="{{ message.tags }}">{{ message }}</li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Name:</label>
+                <input type="text" name="name" value="{{ event.name }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Description:</label>
+                <textarea name="description" rows="4" required>{{ event.description }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Venue:</label>
+                <textarea name="venue" rows="2" required>{{ event.venue }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Type:</label>
+                <select name="event_type" required>
+                    {% for value, label in event_types %}
+                        <option value="{{ value }}" {% if event.event_type == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Event Year:</label>
+                <select name="year" required>
+                    {% for value, label in year_choices %}
+                        <option value="{{ value }}" {% if event.year == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Event Date:</label>
+                <input type="datetime-local" name="event_date" value="{{ event.event_date|date:'Y-m-d\\TH:i' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Registration Close:</label>
+                <input type="datetime-local" name="registration_close" value="{{ event.registration_close|date:'Y-m-d\\TH:i' }}" required>
+            </div>
+
+            <!-- NEW: Allow Registration For -->
+            <div class="form-group">
+                <label>Allow Registration For:</label>
+                <label style="display:block; margin-bottom:5px;">
+                    <input type="checkbox" id="allow_participants" name="allow_participants"
+                           {% if event.allow_participants %}checked{% endif %}>
+                    Participants
+                </label>
+                <label style="display:block;">
+                    <input type="checkbox" id="allow_audience" name="allow_audience"
+                           {% if event.allow_audience %}checked{% endif %}>
+                    Audience
+                </label>
+            </div>
+
+            <div class="form-group" id="participant_section">
+                <label>Participation Limit Type:</label>
+                <select name="participation_limit_type" id="participation_limit_type">
+                    <option value="Unlimited" {% if event.participation_limit_type == 'Unlimited' %}selected{% endif %}>Unlimited</option>
+                    <option value="Limited" {% if event.participation_limit_type == 'Limited' %}selected{% endif %}>Limited</option>
+                </select>
+                <input type="number" name="participation_limit" id="participation_limit" class="limit-input"
+                       placeholder="Participation Limit" value="{{ event.participant_limit }}">
+            </div>
+
+            <div class="form-group" id="audience_section">
+                <label>Audience Limit Type:</label>
+                <select name="audience_limit_type" id="audience_limit_type">
+                    <option value="Unlimited" {% if event.audience_limit_type == 'Unlimited' %}selected{% endif %}>Unlimited</option>
+                    <option value="Limited" {% if event.audience_limit_type == 'Limited' %}selected{% endif %}>Limited</option>
+                </select>
+                <input type="number" name="audience_limit" id="audience_limit" class="limit-input"
+                       placeholder="Audience Limit" value="{{ event.audience_limit }}">
+            </div>
+
+            <button type="submit" class="submit-btn">Update Event</button>
+        </form>
+    </div>
+
+    <script>
+        const allowParticipants = document.getElementById("allow_participants");
+        const allowAudience = document.getElementById("allow_audience");
+
+        const participantSection = document.getElementById("participant_section");
+        const audienceSection = document.getElementById("audience_section");
+
+        function toggleLimitSections() {
+            participantSection.style.display = allowParticipants.checked ? "block" : "none";
+            audienceSection.style.display = allowAudience.checked ? "block" : "none";
+        }
+
+        allowParticipants.addEventListener("change", toggleLimitSections);
+        allowAudience.addEventListener("change", toggleLimitSections);
+
+        // Initialize visibility on page load
+        toggleLimitSections();
+    </script>
+</body>
+</html>

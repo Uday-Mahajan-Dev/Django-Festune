@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Event</title>
+    <style>
+        /* your existing CSS remains unchanged */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(to right, #6a11cb, #2575fc); min-height:100vh; display:flex; justify-content:center; align-items:center; padding:20px;}
+        .card { background:#fff; border-radius:15px; box-shadow:0 15px 40px rgba(0,0,0,0.2); width:100%; max-width:800px; padding:40px; animation:fadeIn 0.6s ease;}
+        @keyframes fadeIn { from {opacity:0; transform:translateY(-20px);} to {opacity:1; transform:translateY(0);} }
+        h1 { text-align:center; color:#333; margin-bottom:30px; font-size:2rem; }
+        .form-group { margin-bottom:20px; }
+        .form-group label { display:block; font-weight:600; margin-bottom:8px; color:#555; }
+        .form-group input, .form-group select, .form-group textarea { width:100%; padding:12px 15px; border-radius:8px; border:1px solid #ccc; font-size:1rem; transition:all 0.3s;}
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:#2575fc; box-shadow:0 0 5px rgba(37,117,252,0.5); outline:none; }
+        button.submit-btn { width:100%; background-color:#2575fc; color:white; font-weight:600; padding:15px; border:none; border-radius:10px; cursor:pointer; font-size:1.1rem; transition:background 0.3s, transform 0.2s;}
+        button.submit-btn:hover { background-color:#1356d1; transform:translateY(-2px); }
+        a.back-btn { display:inline-block; margin-bottom:25px; padding:10px 20px; background-color:#6c757d; color:white; border-radius:8px; text-decoration:none; transition:background 0.3s, transform 0.2s; }
+        a.back-btn:hover { background-color:#5a6268; transform:translateY(-2px);}
+        ul.messages { list-style:none; margin-bottom:20px; padding:0; }
+        ul.messages li { padding:12px 15px; border-radius:8px; margin-bottom:10px; font-weight:500; }
+        ul.messages li.error { background:#fde2e2; color:#b00020; }
+        ul.messages li.success { background:#e6f4ea; color:#027a0f; }
+        .limit-input { margin-top:10px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <a href="{% url 'admin_dashboard' %}" class="back-btn">← Back to Dashboard</a>
+        <h1>Create Event</h1>
+
+       {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    {% if message.tags != 'success' %}
+                        <li class="{{ message.tags }}">{{ message }}</li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Name:</label>
+                <input type="text" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Description:</label>
+                <textarea name="description" rows="4" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Venue:</label>
+                <textarea name="venue" rows="2" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Type:</label>
+                <select name="event_type" required>
+                    <option value="">Select Type</option>
+                    <option value="Competition">Competition</option>
+                    <option value="Lecture">Lecture</option>
+                    <option value="Gaming">Gaming Activity</option>
+                    <option value="Seminar">Seminar</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Event Year:</label>
+                <select name="year" required>
+                    {% for value, label in year_choices %}
+                        <option value="{{ value }}">{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Event Date:</label>
+                <input type="datetime-local" name="event_date" required>
+            </div>
+
+            <div class="form-group">
+                <label>Registration Close:</label>
+                <input type="datetime-local" name="registration_close" required>
+            </div>
+
+            <!-- NEW: Allow Registration For -->
+            <div class="form-group">
+                <label>Allow Registration For:</label>
+                <label style="display:inline-block; margin-right:20px;">
+                    <input type="checkbox" id="allow_participants" name="allow_participants"> Participants
+                </label>
+                <label style="display:inline-block;">
+                    <input type="checkbox" id="allow_audience" name="allow_audience"> Audience
+                </label>
+            </div>
+
+
+            <div class="form-group" id="participant_section">
+                <label>Participation Limit Type:</label>
+                <select name="participation_limit_type" id="participation_limit_type">
+                    <option value="Unlimited">Unlimited</option>
+                    <option value="Limited">Limited</option>
+                </select>
+                <input type="number" name="participation_limit" id="participation_limit" class="limit-input" placeholder="Participation Limit">
+            </div>
+
+            <div class="form-group" id="audience_section">
+                <label>Audience Limit Type:</label>
+                <select name="audience_limit_type" id="audience_limit_type">
+                    <option value="Unlimited">Unlimited</option>
+                    <option value="Limited">Limited</option>
+                </select>
+                <input type="number" name="audience_limit" id="audience_limit" class="limit-input" placeholder="Audience Limit">
+            </div>
+
+            <button type="submit" class="submit-btn">Create Event</button>
+        </form>
+    </div>
+
+    <script>
+        const allowParticipants = document.getElementById("allow_participants");
+        const allowAudience = document.getElementById("allow_audience");
+
+        const participantSection = document.getElementById("participant_section");
+        const audienceSection = document.getElementById("audience_section");
+
+        function toggleLimitSections() {
+            participantSection.style.display = allowParticipants.checked ? "block" : "none";
+            audienceSection.style.display = allowAudience.checked ? "block" : "none";
+        }
+
+        allowParticipants.addEventListener("change", toggleLimitSections);
+        allowAudience.addEventListener("change", toggleLimitSections);
+
+        toggleLimitSections();
+    </script>
+</body>
+</html>

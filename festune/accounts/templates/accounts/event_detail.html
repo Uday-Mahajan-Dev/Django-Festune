@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ event.name }} - Event Details</title>
+    <link rel="stylesheet" href="{% static 'css/event_detail.css' %}">
+</head>
+<body>
+
+<header class="header">
+    <h2>{{ event.name }}</h2>
+    <a href="{% url 'dashboard' %}" class="back-btn">← Back</a>
+</header>
+
+<div class="event-container">
+
+    <div class="event-box">
+        <h3>Event Information</h3>
+
+        <p><strong>Type:</strong> {{ event.event_type }}</p>
+        <p><strong>Date:</strong> {{ event.event_date|date:"d M, Y H:i" }}</p>
+
+        {% if event.participation_limit_type == 'Limited' %}
+            <p><strong>Participant Limit:</strong> {{ event.participation_limit }}</p>
+        {% endif %}
+        {% if event.audience_limit_type == 'Limited' %}
+            <p><strong>Audience Limit:</strong> {{ event.audience_limit }}</p>
+        {% endif %}
+
+        <hr>
+
+        <h3>Description</h3>
+        <p>{{ event.description|default:"No description provided." }}</p>
+
+        <hr>
+
+        <div class="action-buttons">
+            {% if registered_as %}
+                <!-- Already registered → show decline -->
+                <form action="{% url 'decline_event_registration' event.id %}" method="post">
+                    {% csrf_token %}
+                    <button class="btn decline">Decline Registration</button>
+                </form>
+            {% else %}
+                <!-- Show only allowed roles -->
+                {% if 'Participant' in allowed_roles %}
+                    <form action="{% url 'register_event' event.id 'Participant' %}" method="post">
+                        {% csrf_token %}
+                        <button class="btn participant">Accept as Participant</button>
+                    </form>
+                {% endif %}
+                
+                {% if 'Audience' in allowed_roles %}
+                    <form action="{% url 'register_event' event.id 'Audience' %}" method="post">
+                        {% csrf_token %}
+                        <button class="btn audience">Accept as Audience</button>
+                    </form>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

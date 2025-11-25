@@ -1,0 +1,98 @@
+/* Full screen background with subtle gradient */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Centered login container */
+.login-container {
+    background: rgba(255,255,255,0.95);
+    padding: 60px 50px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+/* Heading */
+.login-container h1 {
+    font-size: 2.5rem;
+    color: #1e293b;
+    margin-bottom: 10px;
+}
+
+.login-container p {
+    font-size: 1rem;
+    color: #475569;
+    margin-bottom: 30px;
+}
+
+/* Input fields */
+.login-container input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    transition: all 0.2s ease-in-out;
+}
+
+.login-container input:focus {
+    outline: none;
+    border-color: #4b6cb7;
+    box-shadow: 0 0 10px rgba(75,108,183,0.2);
+}
+
+/* Submit button */
+.login-container button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background-color: #4b6cb7;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.login-container button:hover {
+    background-color: #182848;
+    transform: translateY(-2px);
+}
+
+/* Messages */
+.login-container .messages {
+    margin-top: 15px;
+    color: red;
+}
+
+/* Optional subtle animation: floating effect */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0px); }
+}
+
+.login-container h1 {
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .login-container {
+        padding: 40px 25px;
+    }
+    .login-container h1 {
+        font-size: 2rem;
+    }
+}

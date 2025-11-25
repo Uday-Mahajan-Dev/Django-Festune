@@ -1,0 +1,92 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: #f5f5f5;
+    font-family: 'Poppins', sans-serif;
+}
+
+.header {
+    background: #4a00e0;
+    color: white;
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.back-btn {
+    background: #ffffff33;
+    padding: 8px 14px;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.back-btn:hover {
+    background: white;
+    color: #4a00e0;
+}
+
+.event-container {
+    padding: 2rem;
+}
+
+.event-box {
+    background: white;
+    padding: 2rem;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.15);
+}
+
+.event-box h3 {
+    margin-top: 0;
+}
+
+.action-buttons {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.action-buttons form {
+    flex: 1;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.participant {
+    background: #4caf50;
+    color: white;
+}
+
+.participant:hover {
+    background: #3e8f42;
+}
+
+.audience {
+    background: #4d79ff;
+    color: white;
+}
+
+.audience:hover {
+    background: #355de6;
+}
+
+.decline {
+    background: #ff4a4a;
+    color: white;
+}
+
+.decline:hover {
+    background: #d93636;
+}

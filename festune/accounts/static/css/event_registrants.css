@@ -1,0 +1,104 @@
+/* Body & Container */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #e0eafc, #cfdef3);
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 20px 30px;
+}
+
+/* Headings */
+h1 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: #222;
+}
+
+h2 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    color: #444;
+}
+
+/* Back Button */
+a.back-btn {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 10px 18px;
+    background-color: #6c757d;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+a.back-btn:hover {
+    background-color: #5a6268;
+}
+
+/* Registrants Cards Container */
+.registrants {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Individual Registrant Card */
+.registrant-card {
+    background-color: white;
+    padding: 20px 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    width: 280px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-left: 5px solid #007bff;
+}
+
+.registrant-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.registrant-card h3 {
+    margin-top: 0;
+    font-size: 1.25rem;
+    color: #007bff;
+}
+
+.registrant-card p {
+    font-size: 0.95rem;
+    color: #444;
+    margin: 6px 0;
+}
+
+/* Message Styling */
+ul.messages {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 15px;
+}
+
+ul.messages li {
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+ul.messages li.error {
+    background-color: #fde2e2;
+    color: #b00020;
+}
+
+ul.messages li.success {
+    background-color: #e6f4ea;
+    color: #027a0f;
+}
