@@ -22,8 +22,6 @@
             </ul>
         {% endif %}
 
-
-
         <form method="POST">
             {% csrf_token %}
 
@@ -70,7 +68,7 @@
                 <input type="datetime-local" name="registration_close" value="{{ event.registration_close|date:'Y-m-d\\TH:i' }}" required>
             </div>
 
-            <!-- NEW: Allow Registration For -->
+            <!-- ALLOW REGISTRATION -->
             <div class="form-group">
                 <label>Allow Registration For:</label>
                 <label style="display:block; margin-bottom:5px;">
@@ -78,6 +76,7 @@
                            {% if event.allow_participants %}checked{% endif %}>
                     Participants
                 </label>
+
                 <label style="display:block;">
                     <input type="checkbox" id="allow_audience" name="allow_audience"
                            {% if event.allow_audience %}checked{% endif %}>
@@ -85,24 +84,30 @@
                 </label>
             </div>
 
+            <!-- PARTICIPANT SECTION -->
             <div class="form-group" id="participant_section">
                 <label>Participation Limit Type:</label>
                 <select name="participation_limit_type" id="participation_limit_type">
                     <option value="Unlimited" {% if event.participation_limit_type == 'Unlimited' %}selected{% endif %}>Unlimited</option>
                     <option value="Limited" {% if event.participation_limit_type == 'Limited' %}selected{% endif %}>Limited</option>
                 </select>
-                <input type="number" name="participation_limit" id="participation_limit" class="limit-input"
-                       placeholder="Participation Limit" value="{{ event.participant_limit }}">
+
+                <input type="number" name="participation_limit" id="participation_limit"
+                       class="limit-input" placeholder="Participation Limit"
+                       value="{{ event.participation_limit }}">
             </div>
 
+            <!-- AUDIENCE SECTION -->
             <div class="form-group" id="audience_section">
                 <label>Audience Limit Type:</label>
                 <select name="audience_limit_type" id="audience_limit_type">
                     <option value="Unlimited" {% if event.audience_limit_type == 'Unlimited' %}selected{% endif %}>Unlimited</option>
                     <option value="Limited" {% if event.audience_limit_type == 'Limited' %}selected{% endif %}>Limited</option>
                 </select>
-                <input type="number" name="audience_limit" id="audience_limit" class="limit-input"
-                       placeholder="Audience Limit" value="{{ event.audience_limit }}">
+
+                <input type="number" name="audience_limit" id="audience_limit"
+                       class="limit-input" placeholder="Audience Limit"
+                       value="{{ event.audience_limit }}">
             </div>
 
             <button type="submit" class="submit-btn">Update Event</button>
@@ -116,16 +121,34 @@
         const participantSection = document.getElementById("participant_section");
         const audienceSection = document.getElementById("audience_section");
 
-        function toggleLimitSections() {
+        function toggleSections() {
             participantSection.style.display = allowParticipants.checked ? "block" : "none";
             audienceSection.style.display = allowAudience.checked ? "block" : "none";
         }
 
-        allowParticipants.addEventListener("change", toggleLimitSections);
-        allowAudience.addEventListener("change", toggleLimitSections);
+        function toggleParticipantLimit() {
+            const type = document.getElementById("participation_limit_type").value;
+            document.getElementById("participation_limit").style.display =
+                type === "Limited" ? "block" : "none";
+        }
 
-        // Initialize visibility on page load
-        toggleLimitSections();
+        function toggleAudienceLimit() {
+            const type = document.getElementById("audience_limit_type").value;
+            document.getElementById("audience_limit").style.display =
+                type === "Limited" ? "block" : "none";
+        }
+
+        // Add listeners
+        allowParticipants.addEventListener("change", toggleSections);
+        allowAudience.addEventListener("change", toggleSections);
+
+        document.getElementById("participation_limit_type").addEventListener("change", toggleParticipantLimit);
+        document.getElementById("audience_limit_type").addEventListener("change", toggleAudienceLimit);
+
+        // Initialize on load
+        toggleSections();
+        toggleParticipantLimit();
+        toggleAudienceLimit();
     </script>
 </body>
 </html>

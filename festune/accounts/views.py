@@ -225,7 +225,38 @@ def dashboard(request):
     tickets = EventRegistration.objects.filter(student=student)
     registered_events = {reg.event.id: reg.role for reg in tickets}
 
-    # Add allowed_roles attribute for each event
+    # ----------------------------------------------------
+    # Remaining Seats Calculation
+    # ----------------------------------------------------
+    remaining_participant = {}
+    remaining_audience = {}
+
+    for event in upcoming_events:
+        # Participant remaining
+        if event.participation_limit_type == "Limited":
+            accepted_participants = EventRegistration.objects.filter(
+                event=event, role="Participant"
+            ).count()
+            remaining_participant[event.id] = max(
+                event.participation_limit - accepted_participants, 0
+            )
+        else:
+            remaining_participant[event.id] = "Unlimited"
+
+        # Audience remaining
+        if event.audience_limit_type == "Limited":
+            accepted_audience = EventRegistration.objects.filter(
+                event=event, role="Audience"
+            ).count()
+            remaining_audience[event.id] = max(
+                event.audience_limit - accepted_audience, 0
+            )
+        else:
+            remaining_audience[event.id] = "Unlimited"
+
+    # ----------------------------------------------------
+    # Add allowed_roles
+    # ----------------------------------------------------
     for event in upcoming_events:
         roles = []
         if event.allow_participants:
@@ -247,8 +278,13 @@ def dashboard(request):
         'upcoming_events': upcoming_events,
         'past_events': past_events,
         'tickets': tickets,
-        'registered_events': registered_events
+        'registered_events': registered_events,
+
+        # These values FIX remaining seats display
+        'remaining_participant': remaining_participant,
+        'remaining_audience': remaining_audience,
     })
+
 
 # -----------------------------------
 # Student Logout
@@ -659,10 +695,22 @@ def edit_event(request, event_id):
         event.registration_close = request.POST.get('registration_close')
 
         event.participation_limit_type = request.POST.get('participation_limit_type')
-        event.participation_limit = int(request.POST.get('participation_limit')) if event.participation_limit_type == 'Limited' else None
+        # event.participation_limit = int(request.POST.get('participation_limit')) if event.participation_limit_type == 'Limited' else None
+        part_limit = request.POST.get('participation_limit')
+
+        if event.participation_limit_type == 'Limited' and part_limit:
+            event.participation_limit = int(part_limit)
+        else:
+            event.participation_limit = None
 
         event.audience_limit_type = request.POST.get('audience_limit_type')
-        event.audience_limit = int(request.POST.get('audience_limit')) if event.audience_limit_type == 'Limited' else None
+        # event.audience_limit = int(request.POST.get('audience_limit')) if event.audience_limit_type == 'Limited' else None
+        aud_limit = request.POST.get('audience_limit')
+
+        if event.audience_limit_type == 'Limited' and aud_limit:
+             event.audience_limit = int(aud_limit)
+        else:
+             event.audience_limit = None
 
         event.save()
         messages.success(request, "Event updated successfully!")
@@ -674,3 +722,31 @@ def edit_event(request, event_id):
         'year_choices': year_choices,
     }
     return render(request, 'accounts/edit_event.html', context)
+
+
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404
+from .models import Event, EventRegistration
+
+
+def event_remaining(request, event_id):
+    event = get_object_or_404(Event, id=event_id)
+
+    # Count existing registrations
+    participant_count = EventRegistration.objects.filter(event=event, role="Participant").count()
+    audience_count = EventRegistration.objects.filter(event=event, role="Audience").count()
+
+    # Calculate remaining seats
+    participant_remaining = None
+    audience_remaining = None
+
+    if event.participation_limit_type == "Limited":
+        participant_remaining = max(event.participation_limit - participant_count, 0)
+
+    if event.audience_limit_type == "Limited":
+        audience_remaining = max(event.audience_limit - audience_count, 0)
+
+    return JsonResponse({
+        "participant_remaining": participant_remaining,
+        "audience_remaining": audience_remaining,
+    })

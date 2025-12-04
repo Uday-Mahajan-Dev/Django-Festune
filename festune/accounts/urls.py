@@ -36,5 +36,7 @@ urlpatterns = [
 
     path('admin-dashboard/event/<int:event_id>/', views.admin_event_detail, name='admin_event_detail'),
     path('edit-event/<int:event_id>/', views.edit_event, name='edit_event'),
+    path('event-remaining/<int:event_id>/', views.event_remaining, name='event_remaining'),
+
 
 ]

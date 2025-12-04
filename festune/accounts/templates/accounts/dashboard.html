@@ -1,5 +1,5 @@
-{% load static %}
 {% load custom_filters %}
+{% load static %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -27,22 +27,35 @@
             {% if upcoming_events %}
                 <div class="cards-container">
                     {% for event in upcoming_events %}
-                    <div class="event-card">
+                    <div class="event-card" data-event-id="{{ event.id }}">
                         <h3>{{ event.name }}</h3>
                         <p>Type: {{ event.event_type }}</p>
                         <p>Date: {{ event.event_date|date:"d M, Y H:i" }}</p>
+
                         {% if event.participation_limit_type == 'Limited' %}
-                            <p>Participation Cap: {{ event.participation_limit }}</p>
+                            <p><strong>Participant Seats:</strong>
+                                {{ event.participation_limit }} total  
+                                (Remaining:  
+                                <span id="remaining-participant-{{ event.id }}">
+                                    {{ remaining_participant|get_item:event.id }}
+                                </span>)
+                            </p>
                         {% endif %}
+
                         {% if event.audience_limit_type == 'Limited' %}
-                            <p>Audience Cap: {{ event.audience_limit }}</p>
+                            <p><strong>Audience Seats:</strong>
+                                {{ event.audience_limit }} total  
+                                (Remaining:
+                                <span id="remaining-audience-{{ event.id }}">
+                                    {{ remaining_audience|get_item:event.id }}
+                                </span>)
+                            </p>
                         {% endif %}
 
                         <div class="card-actions">
                             <a href="{% url 'event_detail' event.id %}" class="create-btn">View Details</a>
 
                             {% if registered_events|get_item:event.id == None %}
-                                <!-- Show buttons only if role is allowed -->
                                 {% if 'Participant' in event.allowed_roles %}
                                 <form action="{% url 'register_event' event.id 'Participant' %}" method="post" style="display:inline;">
                                     {% csrf_token %}
@@ -57,7 +70,6 @@
                                 </form>
                                 {% endif %}
                             {% else %}
-                                <!-- Decline button -->
                                 <form action="{% url 'decline_event_registration' event.id %}" method="post" style="display:inline;">
                                     {% csrf_token %}
                                     <button class="btn decline" type="submit">Decline</button>
@@ -89,7 +101,7 @@
             {% endif %}
         </section>
 
-        <!-- Profile -->
+        <!-- Profile Section -->
         <section id="profile" class="tab-content">
             <div class="profile-card">
                 <div class="profile-header">

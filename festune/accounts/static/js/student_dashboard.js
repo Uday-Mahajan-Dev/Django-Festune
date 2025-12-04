@@ -44,3 +44,36 @@ function declineEvent(eventId){
     .then(res => res.json())
     .then(data => alert(data.message));
 }
+
+/* ----------------------------------------------------
+   Update Remaining Seats (works automatically)
+------------------------------------------------------ */
+
+function updateRemainingSeats(eventId, participantRemaining, audienceRemaining) {
+    const participantField = document.querySelector(`#remaining-participant-${eventId}`);
+    const audienceField = document.querySelector(`#remaining-audience-${eventId}`);
+
+    if (participantField) {
+        participantField.textContent = participantRemaining;
+    }
+    if (audienceField) {
+        audienceField.textContent = audienceRemaining;
+    }
+}
+
+// Auto-fetch remaining seats on page load
+document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("[data-event-id]").forEach(card => {
+        const eventId = card.dataset.eventId;
+
+        fetch(`/event-remaining/${eventId}/`)
+            .then(res => res.json())
+            .then(data => {
+                updateRemainingSeats(
+                    eventId,
+                    data.participant_remaining,
+                    data.audience_remaining
+                );
+            });
+    });
+});
